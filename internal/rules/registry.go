@@ -21,6 +21,7 @@ const (
 	MathsRuleId           = 1 << iota
 	GoodyThreeShoesRuleId = 1 << iota
 	DoublingSeasonRuleId  = 1 << iota
+	InvisibleInkRuleId    = 1 << iota
 	// Add new rules above this line only
 )
 
@@ -45,15 +46,18 @@ const (
 	DoublingSeasonRuleWeight  = 6
 
 	// Validate Rules
-	NoValidateRuleWeight  = 30
-	TakeTurnsRuleWeight   = 55
-	KeepyUppiesRuleWeight = 15
+	NoValidateRuleWeight   = 25
+	TakeTurnsRuleWeight    = 50
+	KeepyUppiesRuleWeight  = 15
+	InvisibleInkRuleWeight = 10
 )
 
 func OverrideSuccessEmoji(ruleId int) string {
 	switch ruleId {
 	case KeepyUppiesRuleId:
 		return emoji.BALLOON
+	case InvisibleInkRuleId:
+		return ""
 	}
 	return emoji.CHECK
 }

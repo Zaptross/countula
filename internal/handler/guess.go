@@ -57,14 +57,18 @@ func handleGuess(db *gorm.DB, s *discordgo.Session, m *discordgo.MessageCreate, 
 			)
 			return
 		}
-		successEmoji = rules.OverrideSuccessEmoji(vr.Id())
+		if override := rules.OverrideSuccessEmoji(vr.Id()); override != emoji.CHECK {
+			successEmoji = override
+		}
 	}
 
 	hst := database.GetHighScoreTurn(db, m.ChannelID)
 	ct := database.CreateTurnFromContext(db, s, m, turn, guess, true)
 
 	go checkHighScore(s, m, ct, hst)
-	go s.MessageReactionAdd(m.ChannelID, m.Message.ID, successEmoji)
+	if successEmoji != "" {
+		go s.MessageReactionAdd(m.ChannelID, m.Message.ID, successEmoji)
+	}
 
 	go statistics.Collect(db, s, m, config.CountingChannelID, ct)
 }
